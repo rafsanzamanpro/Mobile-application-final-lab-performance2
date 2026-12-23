@@ -1,7 +1,7 @@
 // app/scan-id.tsx
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { router } from "expo-router";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import {
   Linking,
   Platform,
@@ -13,7 +13,7 @@ import {
 import { setScannedId } from "../services/scan-result";
 
 export default function ScanIdScreen() {
-  const [permission, requestPermission] = useCameraPermissions();
+  const [permission, requestPermission, getPermission] = useCameraPermissions();
   const accepted = useRef(false); // ekbar accept hole porer scan ignore
 
   const handleScan = ({ data }: { data: string }) => {
